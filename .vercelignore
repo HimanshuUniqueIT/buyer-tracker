@@ -1,0 +1,8 @@
+.env
+*.pdf
+proposal-source/
+HBpersonal/
+v2/index.backup.html
+__pycache__/
+.DS_Store
+ask_server.py

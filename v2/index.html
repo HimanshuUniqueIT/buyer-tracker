@@ -342,6 +342,9 @@ a.ghost{text-decoration:none;color:var(--ink);display:inline-flex;align-items:ce
 @media (max-width:760px){ .mrow{grid-template-columns:minmax(0,1fr)} }
 .p-both{background:var(--accent-soft);color:var(--accent)}
 .sitetag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:1px 6px;border-radius:5px;border:1px solid var(--line);background:var(--soft);color:var(--muted);white-space:nowrap}
+.sitetag.st-gsmx{background:#1d4ed8;border-color:#1d4ed8;color:#fff;box-shadow:0 0 0 2px #dbe6ff}
+.sitetag.st-kadorf{background:#fff1e6;border-color:#f3b483;color:#b4510f}
+.sitetag.st-WhatsApp{background:#e6f6ec;border-color:#9fd8b4;color:#14804a}
 .rqpre{font-size:12px;color:var(--muted)}
 .rqmodel{font-size:16px;font-weight:600;line-height:1.3;color:var(--ink)}
 .rqpart{font-size:12px;font-weight:400;color:var(--muted)}
@@ -370,6 +373,44 @@ a.ghost{text-decoration:none;color:var(--ink);display:inline-flex;align-items:ce
 .ndot{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
 @media (max-width:520px){ .bigtabs,.bigtabs.three{grid-template-columns:1fr} }
 .tagrow{display:flex;flex-wrap:wrap;gap:4px;margin-top:-6px}
+.askform{display:flex;gap:8px}
+.askform input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 14px;font-size:15.5px}
+.askform input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.askform .primary{padding:0 22px;border-radius:12px}
+.askq{font-size:12.5px;color:var(--muted);margin-bottom:2px}
+.askans h3{margin:0;font-size:19px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.asksql{margin-top:10px}
+.asksql summary{cursor:pointer;font-size:12.5px;color:var(--accent);font-weight:600}
+.asksql pre{margin:8px 0 0;padding:10px 12px;border-radius:8px;background:var(--soft);font:12px/1.5 var(--f-mono);white-space:pre-wrap;overflow-x:auto}
+.askgrp{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.askgrp-h{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.askcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.askcol-h{margin-bottom:4px}
+.askbar-v{display:inline-block;width:90px;height:7px;border-radius:9px;background:var(--soft);vertical-align:middle;overflow:hidden}
+.askbar-v i{display:block;height:100%;background:var(--accent)}
+.askchat{flex:1;display:flex;flex-direction:column;height:100%;min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.askhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.askhead h2{font-size:18px;margin:0}.askhead p{margin:0;font-size:12.5px}
+.askthread{flex:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.askmsg{display:flex;gap:8px;align-items:flex-start;max-width:100%}
+.askmsg.me{justify-content:flex-end}
+.askmsg.me .askbub{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);border-radius:16px 16px 4px 16px;max-width:70%}
+.askav{width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:700 11px/30px var(--f-mono);text-align:center;flex:none}
+.askbub{background:var(--panel);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:80%;min-width:0}
+.askbub.wide{max-width:calc(100% - 40px)}
+.asktext{margin:0;font-size:14.5px;line-height:1.5}
+.askbox{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:2px 6px;max-height:360px;overflow:auto;background:var(--panel)}
+.askmeta{margin-top:8px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px;align-items:baseline}
+.askmeta .asksql{margin:0}
+.askmeta .asksql[open]{flex-basis:100%}
+.askchat .askform{padding:10px 12px;background:var(--panel)}
+.askfollow{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 0;border-top:1px solid var(--line);background:var(--panel)}
+.askfollow .chip{white-space:nowrap;font-size:12px;padding:4px 10px}
+.askthink{display:flex;align-items:center;gap:6px;color:var(--muted);padding:2px 0}
+.askdot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:askb 1s infinite ease-in-out}
+.askdot:nth-child(2){animation-delay:.15s}.askdot:nth-child(3){animation-delay:.3s}
+@keyframes askb{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (max-width:760px){ .askcols{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){ .steplist li.now .sd{animation:none} .prog i{transition:none} }
 </style>
 
@@ -1111,66 +1152,28 @@ function renderSaved(){}
 
 /* ---------- scenarios ---------- */
 const SCEN=[
- {g:'Marketplace data',items:[
-  {t:'Number already on gsmExchange',tag:'New',c:'Saves the buyer and says what this company posts on gsmExchange.',steps:[{s:'Omar Haddad, Gulf Mobile Trading, Dubai, +971 50 418 2207, wants 100 iPhone 17 Pro, referral'},{tap:'Save'}]}]},
- {g:'Sellers (has stock)',items:[
-  {t:'Seller, everything included',tag:'New',c:'Reads "selling", the price and the condition, then saves a seller.',steps:[{s:'Ashok Sharma, Sharma Mobiles, Delhi, 9811055667, selling 50 iPhone 16, 72k per piece, sealed, met at the expo'},{tap:'Save'}]},
-  {t:'Seller in Hindi and English',tag:'New',c:'"Maal hai" means they have stock. Writes the details in English.',steps:[{s:'Mumbai se Imran bhai ka stock, 9819077881, Galaxy S25 Ultra ke 30 piece maal hai, ₹98,000 per piece, used A grade, WhatsApp group'},{tap:'Save'}]},
-  {t:'Not clear if buying or selling',tag:'New',c:'A price but no buying or selling word, so it asks.',steps:[{s:'Vikas Malhotra Noida 9899011223 iPhone 16 Pro 40 pcs at 1,05,000 per piece, referral'},{tap:'Selling'},{tap:'New'},{tap:'Save'}]},
-  {t:'Seller without a price',tag:'New',c:'Asks the price once. The rep can skip it.',steps:[{s:'Rakesh Gupta, Gupta Electronics, Mumbai, 9820033441, has stock of 25 Apple Watch Series 10, refurbished, cold call'},{tap:'Skip'},{tap:'Save'}]},
-  {t:'Existing buyer now selling',tag:'New',c:'Adds the stock to the same contact instead of making a new one.',steps:[{s:'Deepak Soni 9820033445 Mumbai, 40 OnePlus 13 stock hai, 52k per piece, sealed'},{tap:'Add this stock'}]}]},
- {g:'Computer parts',items:[
-  {t:'Graphics card buyer, Nehru Place',tag:'New',c:'Knows RTX 5090 and RTX 5080 as graphics cards and reads both quantities.',steps:[{s:'Naveen Khurana, Khurana Computers, Nehru Place, 9811588990, RTX 5090 20 pcs aur RTX 5080 30 pcs chahiye, market visit'},{tap:'Save'}]},
-  {t:'SSD seller, Lamington Road',tag:'New',c:'"990 Pro" is the Samsung SSD. "Maal hai" makes it a seller.',steps:[{s:'Lamington Road se Yusuf bhai, 9820266778, Samsung 990 Pro 2TB ke 200 piece maal hai, ₹14,500 per piece, sealed, WhatsApp group'},{tap:'Save'}]}]},
- {g:'How the lead arrives',items:[
-  {t:'Typed, everything included',c:'Reads every detail and shows one summary to save.',steps:[{s:'Manish Agarwal, Agarwal Telecom, Mumbai, 9820512345, wants 50 pcs iPhone 16 Pro, met at the Goregaon expo. Pays cash on delivery. GST 27AABCA1234C1Z5'},{tap:'Save'}]},
-  {t:'Voice note',c:'Repeats what it heard, then the summary.',steps:[{voice:0},{tap:'Save'}]},
-  {t:'Hindi and English mixed',c:'Understands it and writes the details in English.',steps:[{s:'Delhi se Rajesh Sharma ji ka lead, 9811098250, Garmin Forerunner 265 ke 20 piece chahiye, expo me mile the, payment advance dega'},{tap:'Save'}]},
-  {t:'Voice note in Hindi',c:'Transcribes, translates the remark, saves in English.',steps:[{voice:1},{tap:'Save'}]},
-  {t:'Forwarded contact',tag:'New',c:'Takes name, business and phone from the contact, asks for the rest.',steps:[{att:'contact'},{r:'Thane'},{r:'samsung'},{r:'Galaxy S25 Ultra'},{r:'40'},{tap:'Referral'},{tap:'Save'}]},
-  {t:'Details over several messages',c:'Asks one short question at a time.',steps:[{s:'Vikram Singh, Jaipur'},{r:'98290 11223'},{r:'apple'},{r:'iPhone 16 Pro'},{r:'35'},{tap:'Exhibition'},{tap:'Save'}]},
-  {t:'Two leads in one message',c:'Checks each lead with Save, Edit or Skip.',steps:[{s:'1. Anil Sethi Delhi 9810723456 Galaxy S25 30 pcs IndiaMART\n2. Hitesh Jain Mumbai 9820456789 OnePlus 13 25 pcs walk-in'},{tap:'Save'},{tap:'Save'}]},
-  {t:'One buyer, several products',tag:'New',c:'Saves every product with its own quantity on one buyer.',steps:[{s:'Rohan Mehta, Mehta Mobiles, Delhi, 9811234567, wants 40 iPhone 16 Pro, 25 Galaxy S25 Ultra and 10 Apple Watch Ultra 2, met at Pragati Maidan expo'},{tap:'Save'}]},
-  {t:'Several products, one quantity missing',tag:'New',c:'Asks how many only for the product without a number.',steps:[{s:'Mumbai ke Imran Shaikh ka lead, 9820567890, 50 Redmi Note 14 aur OnePlus Nord 4 bhi chahiye, IndiaMART se aaya'},{r:'30'},{tap:'Save'}]},
-  {t:'Voice note too unclear',c:'Asks to record again or type it.',steps:[{voice:2},{tap:'Type it'}]},
-  {t:'Visiting card photo',tag:'Phase 2',c:'Says photo reading is coming and asks to type or forward the contact.',steps:[{att:'photo'}]},
-  {t:'File the bot can\'t read',c:'Asks the rep to type the details.',steps:[{att:'doc'}]}]},
- {g:'Something is missing',items:[
-  {t:'Phone missing',c:'Nothing is saved without a phone number.',steps:[{s:'Manoj Verma Indore wants 40 Apple Watch Series 10, referred by Deepak Soni'},{r:'98760 12345'},{tap:'Save'}]},
-  {t:'Phone missing, rep forwards contact',tag:'New',c:'A forwarded contact can answer the phone question.',steps:[{s:'Varun from Mumbai wants 25 Galaxy S25 Ultra, exhibition'},{att:'contact'},{tap:'Save'}]},
-  {t:'Location missing',c:'Asks for city, country or region. Gurgaon is saved as Gurugram.',steps:[{s:'Sanjay Rana 9818123456 Galaxy A55 100 pcs exhibition'},{r:'Gurgaon'},{tap:'Save'}]},
-  {t:'Only "watches", no brand',c:'Asks for the brand. The rep types it, even misspelt, and the bot matches it.',steps:[{s:'Rakesh Gupta Delhi 9811223344 wants watches 30 pcs walk-in'},{r:'garmn'},{r:'venu 3'},{tap:'Save'}]}]},
- {g:'Something is wrong',items:[
-  {t:'Phone has 9 digits',c:'Asks for all 10 digits.',steps:[{s:'Ravi Kumar Pune 981101234 iPhone 16 20 pcs instagram'},{r:'98110 12340'},{tap:'Save'}]},
-  {t:'Quantity is "lots"',c:'Asks for a number.',steps:[{s:'Ajay Nair Chennai 9840012345 wants lots of Pixel 9, cold call'},{r:'60'},{tap:'Save'}]},
-  {t:'Fake-looking number',c:'Asks the rep to check it.',steps:[{s:'Mukesh Jain Noida 1234567890 iPhone 15 10 pcs walk-in'},{tap:'Change number'},{r:'98110 44321'},{tap:'Save'}]},
-  {t:'Rep\'s own number',c:'Rejects it and asks for the buyer\'s number.',steps:[{s:'Tarun Bhatia Delhi 9811177001 Galaxy S25 Ultra 20 pcs exhibition'},{r:'98110 12399'},{tap:'Save'}]},
-  {t:'Misspelt model, old city name',c:'Suggests the right model and saves Bombay as Mumbai.',steps:[{s:'Yusuf Khan, Bombay, 9833012345, Forerunnar 265, 25 pcs, exhibition'},{tap:'Yes'},{tap:'Save'}]}]},
- {g:'Buyer already exists',items:[
-  {t:'Same number, new product',c:'Offers to add the new product to the profile.',steps:[{s:'Rahul Khanna Delhi +91 98110-12345 wants 30 Galaxy S25 Ultra'},{tap:'Add these products'}]},
-  {t:'Same number, several products',tag:'New',c:'Adds only the products that are not already on the profile.',steps:[{s:'Rahul Khanna Delhi 9811012345 wants iPhone 16 40 pcs and 20 AirPods Pro 2'},{tap:'Add these products'}]},
-  {t:'Same number, nothing new',c:'Says who saved it and when. Nothing added.',steps:[{s:'Rahul Khanna Delhi 9811012345 iPhone 16 40 pcs exhibition'}]},
-  {t:'Same name, different number',c:'Saves as a new buyer, with a warning.',steps:[{s:'Rahul Khanna, Delhi, 9811912345, iPhone 16 Pro 20 pcs, walk-in'},{tap:'Save'}]},
-  {t:'Buyer opted out',c:'Adds nothing.',steps:[{s:'Sunil Arora Gurugram 9818011122 Galaxy A55 50 pcs market visit'}]},
-  {t:'Buyer was archived',c:'Offers to bring them back.',steps:[{s:'Kiran Desai Navi Mumbai 9867066778 Redmi Note 14 150 pcs market visit'},{tap:'Bring back'}]},
-  {t:'Another rep added it minutes ago',c:'Says who saved it. Nothing added.',steps:[{setup:'tworeps'},{s:'Harsh Kapoor Mumbai 9833033221 iPhone 16 25 pcs exhibition'}]}]},
- {g:'Special buyers',items:[
-  {t:'Overseas buyer',c:'Accepts a country and a foreign number.',steps:[{s:'Ahmed Al Mansoori, Dubai, +971 55 987 6543, iPhone 16 Pro Max 200 pcs, referral from Farhan Qureshi, ships to Jebel Ali, pays in USD'},{tap:'Save'}]},
-  {t:'Shopper, not a trader',c:'Offers to save with a retail tag.',steps:[{s:'Neha Bajaj Delhi 9871012345 wants 1 iPhone 16 for personal use, walk-in'},{tap:'Yes, retail'},{tap:'Save'}]},
-  {t:'Someone else\'s number',c:'Saves it with a note on whose number it is.',steps:[{s:'Imran Sheikh, Hyderabad, this is his partner\'s number 9849012345, Galaxy S25 50 pcs, referral'},{tap:'Save'}]},
-  {t:'Two numbers given',c:'Saves the first as main, the second as alternate.',steps:[{s:'Bharat Pawar Thane 9820011111 / 9820022222 Fenix 8 10 pcs market visit'},{tap:'Save'}]}]},
- {g:'Rep or system problems',items:[
-  {t:'Number not approved',c:'Refuses and names the admin. Approve Rohit in Team to fix it.',steps:[{as:'rohit'},{s:'Kunal Sethi Mumbai 9820111222 iPhone 16 10 pcs walk-in'}]},
-  {t:'Same message sent twice',c:'Ignores the second one.',steps:[{s:'Pooja Malhotra Noida 9810055667 Galaxy Watch 7 30 pcs instagram'},{s:'Pooja Malhotra Noida 9810055667 Galaxy Watch 7 30 pcs instagram'}]},
-  {t:'Rep taps Save twice',c:'Saves once.',steps:[{s:'Arjun Rao Pune 9881234567 Pixel 9 Pro 20 pcs instagram'},{tap:'Save'},{tap:'Save'}]},
-  {t:'Rep stops halfway',c:'Clears the draft after 30 minutes.',steps:[{s:'Vikram Singh, Jaipur'},{skip:1}]},
-  {t:'System slow or down',c:'Confirms receipt first, then confirms the save.',steps:[{slow:1},{s:'Nisha Kapoor Thane 9819066554 Galaxy Z Fold 6 15 pcs WhatsApp group'},{tap:'Save'}]},
-  {t:'Edit before saving',c:'Lets the rep change one field.',steps:[{s:'Dev Chopra Delhi 9899044556 iPhone 16 Pro Max 30 pcs exhibition'},{tap:'Edit'},{tap:'Quantity'},{r:'45'},{tap:'Save'}]},
-  {t:'Rep just says hi',c:'Greets back and explains what to send, with an example.',steps:[{s:'hii'}]},
-  {t:'Says hi in the middle of a lead',c:'Reminds the rep which buyer is being added.',steps:[{s:'Vikram Singh, Jaipur'},{s:'hello'}]},
-  {t:'Message with no buyer details',c:'Asks for the details instead of saving junk.',steps:[{s:'how are you'}]},
-  {t:'Rep types reset',c:'Clears the unfinished lead and starts a fresh session.',steps:[{s:'Vikram Singh, Jaipur'},{s:'reset'}]},
-  {t:'Rep cancels',c:'Nothing is saved.',steps:[{s:'Om Prakash Indore 9826012345 Galaxy A55 40 pcs cold call'},{tap:'Cancel'}]}]}];
+ {g:'Add a buyer',items:[
+  {t:'Share a contact',c:'The rep forwards a WhatsApp contact. The bot takes the name and number, then asks only for what is missing.',steps:[{att:'contact'},{r:'Thane'},{r:'samsung'},{r:'Galaxy S25 Ultra'},{r:'40'},{tap:'Referral'},{tap:'Save'}]},
+  {t:'Share full details in one message',c:'Name, company, phone, product and quantity typed together. The bot shows one summary to save.',steps:[{s:'Manish Agarwal, Agarwal Telecom, Mumbai, 9820512345, wants 50 pcs iPhone 16 Pro, met at the Goregaon expo. Pays cash on delivery. GST 27AABCA1234C1Z5'},{tap:'Save'}]},
+  {t:'Just a short description',c:'Only a name and city. The bot asks one question at a time for the rest.',steps:[{s:'Vikram Singh, Jaipur'},{r:'98290 11223'},{r:'apple'},{r:'iPhone 16 Pro'},{r:'35'},{tap:'Exhibition'},{tap:'Save'}]},
+  {t:'Description without a phone number',c:'Nothing is saved until the rep adds the number.',steps:[{s:'Manoj Verma Indore wants 40 Apple Watch Series 10, referred by Deepak Soni'},{r:'98760 12345'},{tap:'Save'}]},
+  {t:'Send a voice note',c:'The rep speaks the details. The bot repeats what it heard and shows the summary.',steps:[{voice:0},{tap:'Save'}]},
+  {t:'One buyer, several products',c:'Each product is saved with its own quantity on the same buyer.',steps:[{s:'Rohan Mehta, Mehta Mobiles, Delhi, 9811234567, wants 40 iPhone 16 Pro, 25 Galaxy S25 Ultra and 10 Apple Watch Ultra 2, met at Pragati Maidan expo'},{tap:'Save'}]},
+  {t:'Two buyers in one message',c:'The rep checks each one with Save, Edit or Skip.',steps:[{s:'1. Anil Sethi Delhi 9810723456 Galaxy S25 30 pcs IndiaMART\n2. Hitesh Jain Mumbai 9820456789 OnePlus 13 25 pcs walk-in'},{tap:'Save'},{tap:'Save'}]},
+  {t:'Overseas buyer',c:'Accepts a foreign number and country.',steps:[{s:'Ahmed Al Mansoori, Dubai, +971 55 987 6543, iPhone 16 Pro Max 200 pcs, referral from Farhan Qureshi, ships to Jebel Ali, pays in USD'},{tap:'Save'}]},
+  {t:'Share a visiting card photo',tag:'Phase 2',c:'Photo reading comes in phase 2. For now the bot asks to type or forward the contact.',steps:[{att:'photo'}]}]},
+ {g:'Add a seller (has stock)',items:[
+  {t:'Seller with price and condition',c:'The bot reads "selling", the price and the condition, and saves a seller.',steps:[{s:'Ashok Sharma, Sharma Mobiles, Delhi, 9811055667, selling 50 iPhone 16, 72k per piece, sealed, met at the expo'},{tap:'Save'}]},
+  {t:'Seller without a price',c:'The bot asks the price once. The rep can skip it.',steps:[{s:'Rakesh Gupta, Gupta Electronics, Mumbai, 9820033441, has stock of 25 Apple Watch Series 10, refurbished, cold call'},{tap:'Skip'},{tap:'Save'}]},
+  {t:'Not clear if buying or selling',c:'A price but no buy or sell word, so the bot asks.',steps:[{s:'Vikas Malhotra Noida 9899011223 iPhone 16 Pro 40 pcs at 1,05,000 per piece, referral'},{tap:'Selling'},{tap:'New'},{tap:'Save'}]}]},
+ {g:'Already saved',items:[
+  {t:'Same buyer, new product',c:'Adds the product to the existing profile instead of making a duplicate.',steps:[{s:'Rahul Khanna Delhi +91 98110-12345 wants 30 Galaxy S25 Ultra'},{tap:'Add these products'}]},
+  {t:'Another rep saved them first',c:'Says who saved the buyer and when. Nothing is added twice.',steps:[{setup:'tworeps'},{s:'Harsh Kapoor Mumbai 9833033221 iPhone 16 25 pcs exhibition'}]},
+  {t:'Company already on gsmExchange',c:'Saves the buyer and shows what this company posts on gsmExchange.',steps:[{s:'Omar Haddad, Gulf Mobile Trading, Dubai, +971 50 418 2207, wants 100 iPhone 17 Pro, referral'},{tap:'Save'}]}]},
+ {g:'Fix a mistake',items:[
+  {t:'Wrong phone number',c:'A 9-digit number. The bot asks for all 10 digits.',steps:[{s:'Ravi Kumar Pune 981101234 iPhone 16 20 pcs instagram'},{r:'98110 12340'},{tap:'Save'}]},
+  {t:'Edit before saving',c:'The rep changes one field, then saves.',steps:[{s:'Dev Chopra Delhi 9899044556 iPhone 16 Pro Max 30 pcs exhibition'},{tap:'Edit'},{tap:'Quantity'},{r:'45'},{tap:'Save'}]},
+  {t:'Cancel a lead',c:'Nothing is saved.',steps:[{s:'Om Prakash Indore 9826012345 Galaxy A55 40 pcs cold call'},{tap:'Cancel'}]}]}];
 
 function setupTworeps(){
   if(S.botBuyers.find(b=>b.phoneKey==='919833033221')) return;
@@ -1273,15 +1276,15 @@ function renderDash(){
   const el=$('#dashRoot');
   if(!S.user){ el.innerHTML=loginHTML(); return; }
   const u=member(S.user); const isAdmin=u.role==='admin'; const v=S.dash.view;
-  const nav=[['leads','Requirements'],['taken','Taken'],['buyers','Contacts'],['kpis','Reports'],...(isAdmin?[['admin','Admin']]:[])];
+  const nav=[['leads','Requirements'],['taken','Taken'],['buyers','Contacts'],['ask','Ask your data'],['kpis','Reports'],...(isAdmin?[['admin','Admin']]:[])];
   // Opening the tab marks everything read; the highlights stay until the user leaves it.
   if(v==='notifs'){ if(S.dash.notifPrev==null) S.dash.notifPrev=seenOf(u.id); S.seen[u.id]=now(); } else S.dash.notifPrev=null;
   const n=unreadFor(u.id);
   el.innerHTML=`<div class="dash"><nav class="dnav" aria-label="Dashboard">
       <div class="who">${uav(u.id)}<div><b>${hx(u.name)}</b><span>${isAdmin?'Admin':'Sales rep'}</span></div></div>
-      ${nav.map(([k,l,c])=>`<button type="button" class="nav" data-nav="${k}" ${(v===k||(v==='buyer'&&k===(['leads','kpis','taken'].includes(S.dash.back)?S.dash.back:'buyers')))?'aria-current="page"':''}>${l}${c?` <span class="count">${c}</span>`:''}</button>`).join('')}
+      ${nav.map(([k,l,c])=>`<button type="button" class="nav" data-nav="${k}" ${(v===k||(v==='buyer'&&k===(['leads','kpis','taken','ask'].includes(S.dash.back)?S.dash.back:'buyers')))?'aria-current="page"':''}>${l}${c?` <span class="count">${c}</span>`:''}</button>`).join('')}
       <div class="spacer"></div><button type="button" class="nav" data-act="logout">Sign out</button></nav>
-    <div class="work" id="work">${v==='leads'?leadsHTML(u):v==='taken'?takenHTML(u):v==='buyers'?buyersHTML(u):v==='buyer'?buyerHTML(u):v==='notifs'?notifsHTML(u):v==='kpis'?overviewHTML(u):adminHTML(u)}</div></div>`;
+    <div class="work" id="work">${v==='leads'?leadsHTML(u):v==='taken'?takenHTML(u):v==='buyers'?buyersHTML(u):v==='buyer'?buyerHTML(u):v==='notifs'?notifsHTML(u):v==='kpis'?overviewHTML(u):v==='ask'?askHTML(u):adminHTML(u)}</div></div>`;
   updateBell();
 }
 function loginHTML(){
@@ -1607,7 +1610,7 @@ function scrapeHTML(u){
     <div class="locked">${both} companies post on both sites. They are matched by company name or phone number and marked <span class="pill p-both">On both sites</span> in Requirements.</div>
     <div class="card"><div class="card-h"><h3>Scrape history</h3><div class="chips">${[['all','All sites'],['gsmx','gsmExchange'],['kadorf','Kadorf']].map(([k,l])=>`<button type="button" class="chip" data-mh="${k}" aria-pressed="${hf===k}">${l}</button>`).join('')}</div></div>
     <div class="tbl-wrap"><table class="t"><thead><tr><th>When</th><th>Site</th><th>Started by</th><th class="num">New</th><th class="num">Changed</th><th class="num">Removed from site</th></tr></thead><tbody>
-    ${runs.length?runs.map(r=>`<tr><td style="white-space:nowrap">${when(r.t)}</td><td><span class="sitetag">${MK_SRC[r.src]}</span></td><td>${hx(member(r.by).name)}</td><td class="num">${r.added}</td><td class="num">${r.updated}</td><td class="num">${r.gone}</td></tr>`).join('')
+    ${runs.length?runs.map(r=>`<tr><td style="white-space:nowrap">${when(r.t)}</td><td><span class="sitetag st-${r.src}">${MK_SRC[r.src]}</span></td><td>${hx(member(r.by).name)}</td><td class="num">${r.added}</td><td class="num">${r.updated}</td><td class="num">${r.gone}</td></tr>`).join('')
       :`<tr><td colspan="6"><div class="empty">No scrapes yet.</div></td></tr>`}
     </tbody></table></div><p class="muted" style="margin:8px 0 0;font-size:12px">New: listings saved for the first time. Changed: quantity or price updated. Removed from site: no longer listed, hidden from Market leads.</p></div>`;
 }
@@ -1680,7 +1683,7 @@ function mkLoginModal(site){
 // Daily flow: scrape marketplaces → approach the leads → convert the good ones into contacts. WhatsApp adds contacts directly.
 // Both channels share one rule: a company is matched by phone number or company name, so it is never worked twice.
 const SRC_LABEL={WhatsApp:'WhatsApp',Manual:'Added by hand',gsmx:'gsmExchange',kadorf:'Kadorf'};
-const srcTag=s=>`<span class="sitetag">${SRC_LABEL[s]||hx(s)}</span>`;
+const srcTag=s=>`<span class="sitetag st-${hx(s)}">${SRC_LABEL[s]||hx(s)}</span>`;
 function mkLink(){
   const byPhone=new Map(), byName=new Map(), byGroup=new Map(), linked=[];
   for(const b of S.buyers){ if(b.phoneKey) byPhone.set(b.phoneKey,b); if(b.altKey) byPhone.set(b.altKey,b); if(b.business) byName.set(coNorm(b.business),b); }
@@ -2237,6 +2240,256 @@ function memberActivity(id){
   modal(`${mhead(hx(m.name))}<div class="tiles">${tile('Leads this month',mo.leads,m.target?`target ${m.target}`:'')}${tile('Remarks this week',wk.remarks)}</div>
     <h3>Recent activity</h3><div class="feed">${feed.length?feed.map(({b,e})=>`<div class="feed-item"><span class="dot ${e.type}">${dotLetter[e.type]||'•'}</span><div><div>${evLine(e,b)}</div>${e.text&&e.type!=='created'?`<div class="muted" style="font-size:12.5px">${hx(e.text)}</div>`:''}<div class="when">${when(e.t)}</div></div></div>`).join(''):'<div class="empty">No activity yet.</div>'}</div>`,()=>null);
 }
+
+/* ---------- Ask your data: plain-language questions over contacts and live marketplace listings ---------- */
+const ASK_FX={INR:1,USD:85,EUR:92}; // only to compare prices across currencies
+const ASK_EX=['Who has iPhone 16 stock?','Find buyers for RTX 5090','Match buyers and sellers','What do buyers want most?'];
+const ASK_FOLLOW=['Only in Mumbai','Only in Delhi','Show the cheapest first','Who is selling the same?','Who is buying the same?','How many pieces in total?','Only ones nobody has taken yet'];
+const ASK_GENERIC=new Set('pro max ultra plus mini new used series nvme ssd hdd nas phone watch the lite edge air se gen and with for'.split(' '));
+const ASK_STOP=new Set('the a an of for in on at to from by with and or who whom which what whose show me list all any get find give is are was has have had do does did want wants wanted need needs looking se ke ki ka ko hai hain h me mein mai wale wali wala kaun kon please our my mine this that there those these than more less over under above below upto up within pieces piece pcs units unit qty price prices rate rates can could i we us you buyers buyer sellers seller stock suppliers supplier sell selling sells buy buying who\'s right now today currently contacts contact people listings listing requirements requirement many much how kitne kitna hamare mere named name called company details number models model products product brands brand most top cities city popular trending demand wants'.split(' '));
+const askNorm=s=>low(s).replace(/[()]/g,' ').replace(/[^a-z0-9.+ ]/g,' ').replace(/\s+/g,' ').trim();
+const askBase=r=>{ let m=askNorm(r.model); const b=askNorm(r.brand||''); if(b&&m.startsWith(b+' ')) m=m.slice(b.length+1);
+  return m.replace(/\b\d+(\.\d+)?\s?(gb|tb)\b/g,' ').replace(/\b(nvme|ssd|hdd|nas|5g|4g|wifi|lte|dual sim)\b/g,' ').replace(/\s+/g,' ').trim(); };
+const askPretty=(rows,p)=>{ const pt=p.split(' ');
+  for(const r of rows){ const o=r.model.replace(/[()]/g,' ').split(/\s+/).filter(Boolean), n=o.map(askNorm);
+    for(let i=0;i+pt.length<=n.length;i++) if(pt.every((w,j)=>n[i+j]===w)) return o.slice(i,i+pt.length).join(' '); }
+  return p; };
+const askHas=(hay,ph)=>(' '+hay+' ').includes(' '+ph+' ');
+function askRows(){
+  const rows=[], byId=new Map(S.buyers.map(b=>[b.id,b]));
+  for(const b of S.buyers){ if(b.status==='optedout') continue;
+    const base={who:b.name,biz:b.business||'',city:b.location||'',overseas:!!b.overseas,owner:b.owner,src:b.source||'Manual',b,l:null};
+    b.products.forEach(p=>{ if(!p.model&&!p.brand) return; rows.push({...base,side:'buy',brand:p.brand&&p.brand!=='Any'?p.brand:'',model:p.model||prodLabel(p),cat:p.category||'Other',qty:qtyNum(p.qty),price:null,cur:null,cond:null,t:p.date||createdOf(b).t}); });
+    (b.stock||[]).forEach(p=>rows.push({...base,side:'sell',brand:p.brand&&p.brand!=='Any'?p.brand:'',model:p.model||prodLabel(p),cat:p.category||'Other',qty:qtyNum(p.qty),price:p.price?p.price.amt:null,cur:p.price?p.price.cur:null,cond:p.cond||null,t:p.date||createdOf(b).t}));
+  }
+  for(const l of S.mkt.leads){ if(l.status!=='live') continue; const c=mkCo(l), b=l.contact!=null?byId.get(l.contact):null;
+    if(b&&b.status==='optedout') continue;
+    rows.push({side:l.type==='WTB'?'buy':'sell',brand:l.brand,model:l.model,cat:l.cat||'Phone',qty:l.qty,price:l.price,cur:l.cur,cond:l.cond,t:l.posted,
+      who:b?b.name:c.contact,biz:c.name,city:c.country==='India'?c.city:`${c.city}, ${c.country}`,overseas:c.country!=='India',owner:b?b.owner:null,src:l.src,b,l}); }
+  return rows;
+}
+function askParse(q,rows){
+  const raw=low(q).replace(/(\d),(?=\d)/g,'$1'); let s=' '+raw.replace(/[?!"“”]/g,' ').replace(/\s+/g,' ')+' ';
+  const f={side:'all',mode:'list',chips:[]};
+  // quantity first, so "100+ pieces" is not read as a price
+  let m=/(?:more than|over|above|at least|minimum|min|>=?)\s*(\d+)\s*(?:pcs|pieces|piece|units|nos|qty)\b/.exec(s)||/(\d+)\s*\+\s*(?:pcs|pieces|piece|units|nos|qty)?(?=\s)/.exec(s);
+  if(m){ f.minQty=+m[1]; s=s.replace(m[0],' '); }
+  m=/(?:less than|under|below|upto|up to|max|maximum)\s*(\d+)\s*(?:pcs|pieces|piece|units|nos|qty)\b/.exec(s); if(m){ f.maxQty=+m[1]; s=s.replace(m[0],' '); }
+  const PR=/(under|below|less than|upto|up to|within|cheaper than|max|maximum|<|above|over|more than|at least|>)\s*(₹|rs\.?|inr|\$|usd|eur|€)?\s*(\d+(?:\.\d+)?)\s*(k|thousand|l|lakh|lakhs|lac|usd|dollars?|eur|euros?|rs|rupees)?\b/;
+  m=PR.exec(s);
+  if(m){ let v=+m[3]; const u=m[4]||''; if(/^k|thousand/.test(u)) v*=1e3; if(/^l/.test(u)) v*=1e5;
+    const cur=/\$|usd|dollar/.test(m[2]+u)?'USD':/eur|€|euro/.test(m[2]+u)?'EUR':'INR';
+    if(m[2]||u||v>=1000){ if(/under|below|less|upto|up to|within|cheaper|max|</.test(m[1])) f.maxPrice={v,cur}; else f.minPrice={v,cur}; s=s.replace(m[0],' '); } }
+  // which side
+  s=s.replace(/\b(want|wants|looking|ready) to sell\b/g,' sellers ').replace(/\b(want|wants|looking) to buy\b/g,' buyers ');
+  const nB=/\b(buyers?|wtb|kharidar|customers?|demand)\b/.test(s), nS=/\b(sellers?|suppliers?|wts|vendors?|stockists?|stock)\b/.test(s);
+  const vB=/\b(wants?|wanted|needs?|looking for|requirements?|chahiye|kharid\w*|purchase|buy|buying)\b/.test(s), vS=/\b(has|have|selling|sells?|supply|supplies|maal|bech\w*|available|offers?|offering)\b/.test(s);
+  if(/\b(match\w*|pair\w*|connect|both sides)\b/.test(s)||(nB&&nS)) f.mode='match';
+  else if(nB) f.side='buy'; else if(nS) f.side='sell'; else if(vB&&!vS) f.side='buy'; else if(vS&&!vB) f.side='sell';
+  if(f.mode!=='match'){
+    if(/\b(how many|kitne|kitna|count|number of|total)\b/.test(s)) f.mode='count';
+    if(/\b(most|top|popular|trending|sabse|zyada|jyada|highest|biggest)\b/.test(s)){ f.mode='top'; f.group=/\bbrands?\b/.test(s)?'brand':/\b(cit(y|ies)|locations?|where|countr(y|ies))\b/.test(s)?'city':/\bcategor/.test(s)?'cat':'model'; }
+  }
+  // product: the longest piece of a known model name found in the question
+  const ph=new Set();
+  for(const r of rows){ const t=askNorm(r.model).split(' ');
+    for(let i=0;i<t.length;i++) for(let n=1;n<=4&&i+n<=t.length;n++){ const p=t.slice(i,i+n);
+      if(p.every(w=>ASK_GENERIC.has(w)||/^\d{1,2}$/.test(w)||/^\d+(gb|tb)$/.test(w))) continue;
+      if(n===1&&p[0].length<3) continue; ph.add(p.join(' ')); } }
+  const qn=askNorm(s); let best='';
+  for(const p of ph) if(p.length>best.length&&askHas(qn,p)) best=p;
+  if(best){ f.prod=best; f.chips.push(askPretty(rows,best)); }
+  const brands=[...new Set(rows.map(r=>r.brand).filter(Boolean))];
+  const br=brands.find(b=>askHas(qn,askNorm(b))&&!(f.prod&&askHas(f.prod,askNorm(b)))); if(br){ f.brand=br; f.chips.push(br); }
+  const CAT=[[/\b(phones?|mobiles?|smartphones?|handsets?|iphones)\b/,'Phone'],[/\b(watch|watches|smartwatch\w*)\b/,'Watch'],[/\b(audio|earbuds|buds|headphones?|tws)\b/,'Audio'],[/\bssds?\b/,'SSD'],[/\b(hdds?|hard ?drives?|hard ?disks?)\b/,'Hard drive'],[/\b(gpus?|graphics ?cards?|video ?cards?)\b/,'Graphics card'],[/\b(laptops?|notebooks?)\b/,'Laptop'],[/\b(tablets?|ipads?)\b/,'Tablet']];
+  if(!f.prod) for(const [rx,c] of CAT) if(rx.test(s)&&rows.some(r=>low(r.cat)===low(c))){ f.cat=c; f.chips.push(catLabel(c)); break; }
+  // places: any part of a known location
+  const places=new Set(); for(const r of rows) for(const p of r.city.split(',')) if(p.trim()) places.add(askNorm(p));
+  let hit=[...places].filter(p=>p.length>2&&askHas(qn,p)); hit=hit.filter(p=>!hit.some(o=>o!==p&&askHas(o,p)));
+  if(/\buae\b/.test(qn)) hit.push('united arab emirates');
+  if(hit.length){ f.places=[...new Set(hit)]; f.chips.push(f.places.map(p=>p.replace(/\b\w/g,c=>c.toUpperCase())).join(' or ')); }
+  else if(/\b(overseas|abroad|international|foreign|videsh|outside india)\b/.test(s)){ f.overseas=true; f.chips.push('Outside India'); }
+  else if(/\b(india|indian|domestic)\b/.test(s)&&!/indian spec/.test(s)){ f.overseas=false; f.chips.push('In India'); }
+  // where the lead came from
+  const SRC=[[/\bwhats ?app\b/,'whatsapp','WhatsApp'],[/\b(gsm ?exchange|gsmx)\b/,'gsmx','gsmExchange'],[/\bkadorf\b/,'kadorf','Kadorf'],[/\bindia ?mart\b/,'indiamart','IndiaMART'],[/\b(exhibition|expo)\b/,'exhibition','Exhibition'],[/\breferr?al\b/,'referral','Referral'],[/\bmarket visit\b/,'market visit','Market visit'],[/\bcold call\b/,'cold call','Cold call'],[/\binstagram\b/,'instagram','Instagram'],[/\bwalk ?in\b/,'walk-in','Walk-in']];
+  for(const [rx,k,l] of SRC) if(rx.test(s)){ f.src=k; f.chips.push(l); break; }
+  if(!f.src&&/\b(marketplaces?|online|scraped)\b/.test(s)){ f.src='market'; f.chips.push('Marketplaces'); }
+  // condition
+  if(/\b(used|second ?hand|pre ?owned|a grade|b grade)\b/.test(s)){ f.cond='used'; f.chips.push('Used'); }
+  else if(/\b(refurb\w*|renewed)\b/.test(s)){ f.cond='refurb'; f.chips.push('Refurbished'); }
+  else if(/\b(sealed|brand new|new condition|condition new|box pack)\b/.test(s)){ f.cond='new'; f.chips.push('New'); }
+  // when
+  const TM=[[/\btoday|aaj\b/,'today'],[/\byesterday|kal\b/,'yesterday'],[/\b(last 7 days|last week|past week|is hafte)\b/,'last7'],[/\bthis week\b/,'week'],[/\bthis month|is mahine\b/,'month'],[/\b(last 30 days|last month|past month)\b/,'last30']];
+  for(const [rx,k] of TM) if(rx.test(s)){ f.range={key:k}; f.chips.push((RANGES.find(x=>x[0]===k)||[,k])[1]); break; }
+  // whose
+  for(const t of S.team){ const fn=low(t.name.split(' ')[0]); if(new RegExp('\\b'+fn+'\\b').test(s)){ f.owner=t.id; f.chips.push(t.name.split(' ')[0]+"'s contacts"); break; } }
+  if(!f.owner&&/\b(my|mine|mere|mera|meri)\b/.test(s)&&S.user){ f.owner=S.user; f.chips.push('My contacts'); }
+  if(f.minQty) f.chips.push(`${f.minQty}+ pieces`); if(f.maxQty) f.chips.push(`Up to ${f.maxQty} pieces`);
+  if(f.maxPrice) f.chips.push(`Under ${money(f.maxPrice.v,f.maxPrice.cur)}`); if(f.minPrice) f.chips.push(`Above ${money(f.minPrice.v,f.minPrice.cur)}`);
+  // nothing recognised: search names and companies with the words left over
+  const known=!!(f.prod||f.brand||f.cat||f.places||f.overseas!=null||f.src||f.cond||f.range||f.owner||f.minQty||f.maxQty||f.maxPrice||f.minPrice);
+  if(!known&&f.mode==='list'){ const words=qn.split(' ').filter(w=>w.length>2&&!ASK_STOP.has(w)&&!/^\d+$/.test(w)); if(words.length){ f.text=words; f.chips.push(`Name or company: “${words.join(' ')}”`); } }
+  f.known=known||!!f.text||f.side!=='all'||f.mode!=='list';
+  return f;
+}
+function askFilter(rows,f,side){
+  const R=f.range?rangeOf(f.range):null, inr=r=>r.price*(ASK_FX[r.cur]||1);
+  return rows.filter(r=>{
+    if(side&&side!=='all'&&r.side!==side) return false;
+    if(f.prod&&!askHas(askNorm(r.model),f.prod)) return false;
+    if(f.brand&&r.brand!==f.brand) return false;
+    if(f.cat&&low(r.cat)!==low(f.cat)) return false;
+    if(f.places&&!f.places.some(p=>askHas(askNorm(r.city),p))) return false;
+    if(f.overseas!=null&&r.overseas!==f.overseas) return false;
+    if(f.src==='market'){ if(!r.l) return false; } else if(f.src&&!low(r.src).includes(f.src)) return false;
+    if(f.cond){ const c=low(r.cond); if(!c) return false; if(f.cond==='used'&&!/used|grade/.test(c)) return false; if(f.cond==='refurb'&&!/refurb|renew/.test(c)) return false; if(f.cond==='new'&&!/new|sealed/.test(c)) return false; }
+    if(R&&(r.t<R.from||r.t>R.to)) return false;
+    if(f.owner&&r.owner!==f.owner) return false;
+    if(f.minQty&&r.qty<f.minQty) return false; if(f.maxQty&&r.qty>f.maxQty) return false;
+    if(f.maxPrice&&(!r.price||inr(r)>f.maxPrice.v*ASK_FX[f.maxPrice.cur])) return false;
+    if(f.minPrice&&(!r.price||inr(r)<f.minPrice.v*ASK_FX[f.minPrice.cur])) return false;
+    if(f.text){ const hay=askNorm([r.who,r.biz,r.city,r.model,r.brand].join(' ')); if(!f.text.every(w=>hay.includes(w))) return false; }
+    return true; });
+}
+function askSQL(f){
+  const w=[], q=v=>`'${String(v).replace(/'/g,"''")}'`, M=f.mode==='match', c=n=>(M?'b.':'')+n;
+  if(!M&&f.side!=='all') w.push(`side = ${q(f.side==='buy'?'BUY':'SELL')}`);
+  if(M) w.push(`b.side = 'BUY'`);
+  if(f.prod) w.push(`LOWER(${c('model')}) LIKE ${q('%'+f.prod+'%')}`);
+  if(f.brand) w.push(`${c('brand')} = ${q(f.brand)}`);
+  if(f.cat) w.push(`${c('category')} = ${q(f.cat)}`);
+  if(f.places){ const one=p=>`LOWER(${c('city')}) LIKE ${q('%'+p+'%')}`; w.push(f.places.length>1?`(${f.places.map(one).join(' OR ')})`:one(f.places[0])); }
+  if(f.overseas!=null) w.push(`${c('country')} ${f.overseas?'<>':'='} 'India'`);
+  if(f.src==='market') w.push(`${c('source')} IN ('gsmExchange','Kadorf')`); else if(f.src) w.push(`LOWER(${c('source')}) LIKE ${q('%'+f.src.replace('gsmx','gsmexchange')+'%')}`);
+  if(f.cond) w.push(`LOWER(${c('condition')}) LIKE ${q('%'+f.cond+'%')}`);
+  if(f.range) w.push(`${c('posted_at')} >= ${q(toISO(rangeOf(f.range).from))}`);
+  if(f.owner) w.push(`${c('owner')} = ${q(member(f.owner).name)}`);
+  if(f.minQty) w.push(`${c('qty')} >= ${f.minQty}`); if(f.maxQty) w.push(`${c('qty')} <= ${f.maxQty}`);
+  if(f.maxPrice) w.push(`${M?'s.':''}price_inr <= ${Math.round(f.maxPrice.v*ASK_FX[f.maxPrice.cur])}`); if(f.minPrice) w.push(`${M?'s.':''}price_inr >= ${Math.round(f.minPrice.v*ASK_FX[f.minPrice.cur])}`);
+  if(f.text) w.push('('+f.text.map(t=>`LOWER(name || ' ' || company) LIKE ${q('%'+t+'%')}`).join(' AND ')+')');
+  const W=w.length?'\nWHERE '+w.join('\n  AND '):'';
+  if(M) return `SELECT b.base_model, b.name AS buyer, b.qty AS wants,\n       s.name AS seller, s.qty AS has, s.price\nFROM requirements b\nJOIN requirements s ON s.base_model = b.base_model\n                   AND s.side = 'SELL'${W}\nORDER BY b.qty DESC;`;
+  if(f.mode==='count') return `SELECT side, COUNT(*) AS posts, SUM(qty) AS pieces\nFROM requirements${W}\nGROUP BY side;`;
+  if(f.mode==='top'){ const g={brand:'brand',city:'city',cat:'category',model:'base_model'}[f.group]; return `SELECT ${g}, COUNT(*) AS posts, SUM(qty) AS pieces\nFROM requirements${W}\nGROUP BY ${g}\nORDER BY posts DESC\nLIMIT 10;`; }
+  return `SELECT name, company, city, model, qty, price, source\nFROM requirements${W}\nORDER BY posted_at DESC;`;
+}
+const askWho=r=>`<b>${hx(r.who)}</b>${r.biz&&r.biz!==r.who?`<div class="muted" style="font-size:12px">${hx(r.biz)}</div>`:''}`;
+const askAttr=r=>r.l?`class="click" data-lead="${r.l.id}" tabindex="0"`:`class="click" data-buyer="${r.b.id}" tabindex="0"`;
+const askPrice=r=>r.price?`<span class="mono">${money(r.price,r.cur)}</span>`:'<span class="muted">–</span>';
+function askTable(list,cap=60){
+  let h=`<div class="tbl-wrap"><table class="t"><thead><tr><th></th><th>Product</th><th class="num">Qty</th><th class="num">Price</th><th>Who</th><th>City</th><th>Source</th><th>Owner</th><th>Posted</th></tr></thead><tbody>`;
+  for(const r of list.slice(0,cap)) h+=`<tr ${askAttr(r)}><td>${sidePill(r)}</td><td><span class="muted">${hx(r.brand)}</span> ${hx(r.model)}${r.cond?`<div class="muted" style="font-size:12px">${hx(r.cond)}</div>`:''}</td><td class="num">${r.qty||'–'}</td><td class="num">${askPrice(r)}</td><td>${askWho(r)}</td><td>${hx(r.city)}</td><td>${srcTag(r.src)}</td><td>${r.owner?hx(member(r.owner).name.split(' ')[0]):'<span class="muted">Not taken</span>'}</td><td style="white-space:nowrap">${when(r.t)}</td></tr>`;
+  h+='</tbody></table></div>';
+  if(list.length>cap) h+=`<p class="muted" style="margin:8px 4px 0;font-size:12.5px">Showing the newest ${cap} of ${list.length}. Add a city, price or date to narrow it down.</p>`;
+  return h;
+}
+function askAnswer(f,rows){
+  const sideWord=(sd,n)=>sd==='buy'?(n===1?'buyer':'buyers'):sd==='sell'?(n===1?'seller':'sellers'):(n===1?'post':'posts');
+  const what=f.chips.length?f.chips.join(' · '):'Everything';
+  if(f.mode==='match'){
+    const B=askFilter(rows,f,'buy'), Sl=askFilter(rows,f,'sell'), g=new Map();
+    for(const r of [...B,...Sl]){ const k=askBase(r); if(!g.has(k)) g.set(k,{k,name:r.model.replace(/\s\d+(GB|TB)\b.*$/i,''),brand:r.brand,b:[],s:[]}); g.get(k)[r.side==='buy'?'b':'s'].push(r); }
+    const both=[...g.values()].filter(x=>x.b.length&&x.s.length).sort((a,c)=>Math.min(c.b.length,c.s.length)-Math.min(a.b.length,a.s.length)||(c.b.length+c.s.length)-(a.b.length+a.s.length));
+    if(!both.length) return {head:`No product has both a buyer and a seller for ${hx(what)}.`,sub:`${B.length} ${sideWord('buy',B.length)} and ${Sl.length} ${sideWord('sell',Sl.length)} found. Try a wider question, like “Match buyers and sellers”.`,body:''};
+    const fx=r=>r.price*(ASK_FX[r.cur]||1);
+    const body=both.slice(0,12).map(x=>{ const bq=x.b.reduce((a,r)=>a+r.qty,0), sq=x.s.reduce((a,r)=>a+r.qty,0), pr=x.s.filter(r=>r.price).sort((a,c)=>fx(a)-fx(c))[0];
+      const mini=(list,sd)=>list.sort((a,c)=>c.qty-a.qty).slice(0,5).map(r=>`<tr ${askAttr(r)}><td>${askWho(r)}</td><td>${hx(r.city)}</td><td class="num">${r.qty||'–'}</td>${sd==='sell'?`<td class="num">${askPrice(r)}</td>`:''}<td>${srcTag(r.src)}</td></tr>`).join('')+(list.length>5?`<tr><td colspan="5" class="muted" style="font-size:12px">and ${list.length-5} more</td></tr>`:'');
+      return `<div class="askgrp"><div class="askgrp-h"><div><b>${hx(x.brand)} ${hx(x.name.replace(new RegExp('^'+x.brand+'\\s+','i'),''))}</b></div><div class="muted" style="font-size:13px">${x.b.length} ${sideWord('buy',x.b.length)} ${x.b.length===1?'wants':'want'} <b class="mono">${bq}</b> pcs · ${x.s.length} ${sideWord('sell',x.s.length)} ${x.s.length===1?'has':'have'} <b class="mono">${sq}</b> pcs${pr?` · best price <b class="mono">${money(pr.price,pr.cur)}</b> from ${hx(pr.who)}`:''}</div></div>
+        <div class="askcols"><div><div class="askcol-h"><span class="pill p-buy">Buyers</span></div><div class="tbl-wrap"><table class="t"><tbody>${mini(x.b,'buy')}</tbody></table></div></div>
+        <div><div class="askcol-h"><span class="pill p-sell">Sellers</span></div><div class="tbl-wrap"><table class="t"><tbody>${mini(x.s,'sell')}</tbody></table></div></div></div></div>`; }).join('');
+    return {head:`${both.length} ${both.length===1?'product has':'products have'} both buyers and sellers right now`,sub:both.length>12?'Showing the 12 with the most people on both sides.':'Open any row to call them or take the lead.',body};
+  }
+  const list=askFilter(rows,f,f.side).sort((a,c)=>c.t-a.t);
+  if(!list.length) return {head:`Nothing found for ${hx(what)}.`,sub:'Try fewer details, for example drop the city or the price.',body:''};
+  const nb=list.filter(r=>r.side==='buy'), ns=list.filter(r=>r.side==='sell'), pcs=a=>a.reduce((s,r)=>s+(r.qty||0),0);
+  if(f.mode==='count'){
+    const body=`<div class="tiles">${tile('Buyers',nb.length,`${pcs(nb).toLocaleString('en-IN')} pieces wanted`)}${tile('Sellers',ns.length,`${pcs(ns).toLocaleString('en-IN')} pieces in stock`)}${tile('People',new Set(list.map(r=>r.b?'b'+r.b.id:'c'+r.biz)).size,'contacts and marketplace companies')}</div>`;
+    const n=f.side==='buy'?nb.length:f.side==='sell'?ns.length:list.length;
+    return {head:`${n} ${sideWord(f.side,n)}`,sub:what,body:body+askTable(list)};
+  }
+  if(f.mode==='top'){
+    const key=r=>f.group==='brand'?r.brand:f.group==='city'?r.city.split(',').pop().trim():f.group==='cat'?catLabel(r.cat):`${r.brand} ${r.model.replace(/\s\d+(GB|TB)\b.*$/i,'').replace(new RegExp('^'+r.brand+'\\s+','i'),'')}`;
+    const g=new Map(); for(const r of list){ const k=key(r); const o=g.get(k)||g.set(k,{k,n:0,b:0,s:0,q:0}).get(k); o.n++; o[r.side==='buy'?'b':'s']++; o.q+=r.qty||0; }
+    const top=[...g.values()].sort((a,c)=>c.n-a.n||c.q-a.q).slice(0,10), max=top[0].n;
+    const label={brand:'Brand',city:'Place',cat:'Category',model:'Product'}[f.group];
+    const body=`<div class="tbl-wrap"><table class="t"><thead><tr><th>#</th><th>${label}</th><th>Posts</th><th class="num">Buyers</th><th class="num">Sellers</th><th class="num">Pieces</th></tr></thead><tbody>${top.map((o,i)=>`<tr class="click" data-ask="${hx((f.side==='sell'?'Sellers':f.side==='buy'?'Buyers':'Match buyers and sellers')+' for '+o.k)}" tabindex="0"><td class="mono">${i+1}</td><td><b>${hx(o.k)}</b></td><td><span class="askbar-v"><i style="width:${Math.round(o.n/max*100)}%"></i></span> <span class="mono">${o.n}</span></td><td class="num">${o.b}</td><td class="num">${o.s}</td><td class="num">${o.q.toLocaleString('en-IN')}</td></tr>`).join('')}</tbody></table></div><p class="muted" style="margin:8px 4px 0;font-size:12.5px">Tap a row to see the people behind it.</p>`;
+    return {head:`Top ${label.toLowerCase()}s${f.side==='buy'?' buyers want':f.side==='sell'?' sellers have':''}: ${hx(top[0].k)} leads with ${top[0].n} posts`,sub:what,body};
+  }
+  let sub=what;
+  if(f.side==='sell'){ const fx=r=>r.price*(ASK_FX[r.cur]||1), pr=ns.filter(r=>r.price).sort((a,c)=>fx(a)-fx(c))[0]; sub+=` · ${pcs(ns).toLocaleString('en-IN')} pieces in stock${pr?` · best price ${money(pr.price,pr.cur)} from ${hx(pr.who)}, ${hx(pr.city)}`:''}`; }
+  else if(f.side==='buy') sub+=` · ${pcs(nb).toLocaleString('en-IN')} pieces wanted`;
+  const n=list.length;
+  return {head:f.side==='all'?`${n} ${n===1?'post':'posts'} · ${nb.length} buying, ${ns.length} selling`:`${n} ${sideWord(f.side,n)} found`,sub,body:askTable(list)};
+}
+// The data the AI can query: the same contacts and listings the dashboard shows, as plain tables.
+function askData(){
+  const nm=id=>id?(member(id)||{}).name||id:null;
+  const dt=t=>{ if(!t) return null; const d=new Date(t); return `${toISO(t)} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+  const split=(loc,ovs)=>{ const p=String(loc||'').split(',').map(x=>x.trim()); return ovs&&p.length>1?[p.slice(0,-1).join(', '),p[p.length-1]==='UAE'?'United Arab Emirates':p[p.length-1]]:[loc||'', ovs?'':'India']; };
+  const requirements=askRows().map((r,i)=>{ const [city,country]=split(r.city,r.overseas);
+    return {id:i+1,side:r.side==='buy'?'BUY':'SELL',contact_id:r.b?r.b.id:null,listing_id:r.l?r.l.id:null,person:r.who,company:r.biz||null,city,country,brand:r.brand||null,model:r.model,category:r.cat,
+      qty:r.qty||null,price:r.price||null,currency:r.price?r.cur:null,price_inr:r.price?Math.round(r.price*(ASK_FX[r.cur]||1)):null,condition:r.cond||null,source:SRC_LABEL[r.src]&&r.l?SRC_LABEL[r.src]:r.src,owner:nm(r.owner),posted_at:dt(r.t)}; });
+  const contacts=S.buyers.map(b=>{ const [city,country]=split(b.location,b.overseas); return {id:b.id,name:b.name,company:b.business||null,phone:b.phone,city,country,overseas:b.overseas?1:0,source:b.source||null,owner:nm(b.owner),status:b.status,added_at:dt(createdOf(b).t)}; });
+  const deals=[]; for(const b of S.buyers) for(const d of b.deals||[]) deals.push({contact_id:b.id,product:d.product,qty:d.qty,price:d.price,stage:d.stage,created_at:dt(d.created),won_at:dt(d.wonAt)});
+  const team=S.team.map(m=>({name:m.name,role:m.role,phone:m.phone}));
+  return {requirements,contacts,deals,team};
+}
+async function askAI(q){
+  const A=S.dash.ai||(S.dash.ai={hist:[],msgs:[]}); A.msgs=A.msgs||[];
+  const m={q,loading:true}; A.msgs.push(m); A.busy=true; renderDash(); askScroll();
+  try{
+    const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,history:A.hist.slice(-3),data:askData(),today:toISO(now())})});
+    const j=await r.json(); if(j.error) m.err=j.error; else { m.res=j; A.hist.push({q,sql:j.sql}); }
+  }catch(e){ m.err='offline'; }
+  m.loading=false; A.busy=false; if(S.dash.view==='ask'){ renderDash(); askScroll(); const i=$('#askQ'); if(i) i.focus(); }
+}
+const askScroll=()=>{ const el=$('#askThread'); if(el) el.scrollTop=el.scrollHeight; };
+function askCell(v,c){
+  if(v==null||v==='') return '<span class="muted">–</span>';
+  if(typeof v==='number') return `<span class="mono">${/price|amount|value|inr/i.test(c)&&v>=1000?'₹'+v.toLocaleString('en-IN'):v.toLocaleString('en-IN')}</span>`;
+  if(/^(gsmExchange|Kadorf)$/.test(v)) return srcTag(v==='gsmExchange'?'gsmx':'kadorf');
+  return hx(v);
+}
+function askAITable(res){
+  const cols=res.columns, ci=cols.indexOf('contact_id'), li=cols.indexOf('listing_id'), cu=cols.findIndex(c=>/currency/i.test(c)), vis=cols.map((c,i)=>i).filter(i=>i!==ci&&i!==li&&i!==cu);
+  const cell=(r,i)=>cu>=0&&/price/i.test(cols[i])&&!/inr/i.test(cols[i])&&typeof r[i]==='number'&&r[cu]?`<span class="mono">${money(r[i],r[cu])}</span>`:askCell(r[i],cols[i]);
+  const nice=c=>c.replace(/_/g,' ').replace(/^\w/,x=>x.toUpperCase());
+  if(!res.rows.length) return '';
+  let h=`<div class="tbl-wrap"><table class="t"><thead><tr>${vis.map(i=>`<th>${hx(nice(cols[i]))}</th>`).join('')}</tr></thead><tbody>`;
+  for(const r of res.rows.slice(0,100)){
+    const lid=li>=0?r[li]:null, cid=ci>=0?r[ci]:null, at=lid?`class="click" data-lead="${hx(lid)}" tabindex="0"`:cid?`class="click" data-buyer="${cid}" tabindex="0"`:'';
+    h+=`<tr ${at}>${vis.map(i=>`<td>${cols[i]==='side'?`<span class="pill ${r[i]==='BUY'?'p-buy':'p-sell'}">${r[i]==='BUY'?'Buys':'Sells'}</span>`:cell(r,i)}</td>`).join('')}</tr>`; }
+  h+='</tbody></table></div>';
+  if(res.rows.length>100) h+=`<p class="muted" style="margin:8px 4px 0;font-size:12.5px">Showing 100 of ${res.rows.length}.</p>`;
+  return h;
+}
+function askReply(m,rows){
+  if(m.loading) return `<div class="askthink"><span class="askdot"></span><span class="askdot"></span><span class="askdot"></span> Looking through your data…</div>`;
+  if(m.res){ const r=m.res, open=r.columns.includes('contact_id')||r.columns.includes('listing_id');
+    return `<div class="askans"><p class="asktext">${hx(r.answer)}</p></div>
+      ${r.rows.length&&!(r.rows.length===1&&r.columns.length===1)?`<div class="askbox">${askAITable(r)}</div>`:''}
+      <div class="askmeta">${r.rows.length} ${r.rows.length===1?'result':'results'}${open&&r.rows.length?' · tap a row to open it':''} · <details class="asksql"><summary>Show SQL</summary>${r.explanation?`<p class="muted" style="margin:6px 0 0;font-size:12.5px">${hx(r.explanation)}</p>`:''}<pre>${hx(r.sql)}</pre></details></div>`; }
+  // AI not reachable: answer with the built-in search so the demo still works
+  const f=askParse(m.q,rows), why=m.err==='offline'?'AI server is not running, so I used the built-in search.':'AI could not answer, so I used the built-in search.';
+  if(!f.known) return `<p class="asktext">Sorry, I did not get that. Try naming a product, a city, or “buyers” or “sellers”.</p><div class="askmeta">${why}</div>`;
+  const a=askAnswer(f,rows);
+  return `<p class="asktext"><b>${a.head}</b><br><span class="muted">${a.sub}</span></p>${a.body?`<div class="askbox">${a.body}</div>`:''}<div class="askmeta">${why}</div>`;
+}
+function askHTML(u){
+  const A=S.dash.ai||{hist:[],msgs:[]}, msgs=A.msgs||[], rows=askRows(), nc=new Set(rows.filter(r=>!r.l).map(r=>r.b.id)).size, nl=rows.filter(r=>r.l).length;
+  const intro=`<div class="askmsg ai"><div class="askav">AI</div><div class="askbub"><p class="asktext">Hi ${hx(u.name.split(' ')[0])}. What would you like to find? Just type it like a WhatsApp message.</p>
+    ${msgs.length?'':`<div class="chips" style="margin-top:10px" role="group" aria-label="Example questions">${ASK_EX.map(x=>`<button type="button" class="chip" data-ask="${hx(x)}">${hx(x)}</button>`).join('')}</div>`}</div></div>`;
+  const thread=msgs.map(m=>`<div class="askmsg me"><div class="askbub">${hx(m.q)}</div></div><div class="askmsg ai"><div class="askav">AI</div><div class="askbub wide">${askReply(m,rows)}</div></div>`).join('');
+  return `<div class="askchat"><div class="askhead"><div><h2>Ask your data</h2><p class="muted">Chat with your contacts and marketplace data</p></div>${msgs.length?'<button class="ghost" type="button" data-act="asknew">New chat</button>':''}</div>
+    <div class="askthread" id="askThread">${intro}${thread}</div>
+    ${msgs.length?`<div class="askfollow" role="group" aria-label="Quick questions">${ASK_FOLLOW.map(x=>`<button type="button" class="chip" data-ask="${hx(x)}">${hx(x)}</button>`).join('')}</div>`:''}
+    <form id="askForm" class="askform" autocomplete="off"><input type="text" id="askQ" placeholder="${msgs.length?'Ask a follow-up, like “only in Mumbai”':'Ask anything, like: Who has iPhone 16 stock?'}" aria-label="Your question" ${A.busy?'disabled':''}><button class="primary" type="submit" ${A.busy?'disabled':''} aria-label="Send">Send</button></form></div>`;
+}
+$('#v-dash').addEventListener('submit',e=>{ if(e.target.id!=='askForm') return; e.preventDefault(); const v=$('#askQ').value.trim(); if(v&&!(S.dash.ai&&S.dash.ai.busy)) askAI(v); });
+$('#v-dash').addEventListener('click',e=>{
+  if(e.target.closest('[data-act="asknew"]')){ S.dash.ai={hist:[],msgs:[]}; renderDash(); return; }
+  const a=e.target.closest('[data-ask]'); if(!a||(S.dash.ai&&S.dash.ai.busy)) return; askAI(a.dataset.ask); });
+
 
 /* ---------- Dashboard: events ---------- */
 function openBuyerInDash(id){ setView('dash'); if(!S.user){ S.afterLogin=id; renderDash(); toast('Sign in to open the buyer.'); return; } S.dash.back=S.dash.view==='buyer'?S.dash.back:S.dash.view; S.dash.view='buyer'; S.dash.buyerId=id; renderDash(); }
